@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('menu principal do vidasim aparece', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getAllByText(/Carregar Jogo/i)).toHaveLength(3);
+  expect(screen.getByText(/Criador de Cidades/i)).toBeInTheDocument();
 });

@@ -1,70 +1,41 @@
-# Getting Started with Create React App
+# vidasim
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Simulador de vida criado por **Rodolfo** — o primeiro jogo dele — e finalizado
+em parceria com **Alfred (Muse)**.
 
-## Available Scripts
+Crie seu personagem, escolha sua cidade e viva: trabalhe, estude, faça amigos,
+namore, case, tenha filhos, monte negócios, compre imóveis e veículos, viaje
+entre cidades e veja o mundo continuar vivendo ao seu redor, com NPCs que têm
+rotina, profissão e vida própria.
 
-In the project directory, you can run:
+## O que já existe
 
-### `npm start`
+- Criação de personagem com atributos e avatar
+- Cidades com mapa, distritos e criador de cidades
+- Trabalho, banco, academia, restaurante, shopping, imobiliária, veículos, roupas
+- Celular com apps: chat, inventário e Lume
+- NPCs com rotina e vida simulada, relacionamentos, família
+- Negócios que rendem, imóveis para morar e alugar
+- Necessidades do personagem e save com slots
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Como rodar
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+npm install
+npm start        # desenvolvimento, http://localhost:3000
+npm test         # testes
+npm run build    # versão de produção na pasta build/
+```
 
-### `npm test`
+## Estrutura
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- `src/telas/` — telas do jogo (quarto, mapa, trabalho, banco, celular...)
+- `src/componentes/` — componentes e apps do celular
+- `src/utils/` — sistemas (NPCs, relacionamentos, negócios, casas, save...)
+- `src/needs/` — sistema de necessidades
+- `src/dados.js` e `src/cidades.js` — dados do mundo
 
-### `npm run build`
+## Rumo à versão 1.0
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+O plano de finalização vive em fases: fundação, fechar as integrações
+pendentes, ciclo de vida completo, mundo vivo e polimento com lançamento.

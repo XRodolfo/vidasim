@@ -9,6 +9,7 @@ import { inicializarDadosReproductivos, avancarGravidez } from './utils/reproduc
 import { processarRendimentoNegocios } from './utils/businessSystem';
 import { inicializarRelacionamento } from './utils/relationshipSystem';
 import { simularVidaNPCs } from './utils/npcLifeSystem';
+import { salvarNoSlot, carregarDoSlot, carregarLegado, listarSlots } from './utils/saveSystem';
 
 import DistritoComercial from './telas/DistritoComercial';
 import DistritoNoturno from './telas/DistritoNoturno';
@@ -45,6 +46,8 @@ function App() {
   const [parceiroMotel, setParceiroMotel] = useState(null);
   const [hotelCategoria, setHotelCategoria] = useState("3");
   const [lastScreen, setLastScreen] = useState("quarto");
+  const [slotAtual, setSlotAtual] = useState(1);
+  const [slotsSave, setSlotsSave] = useState(() => listarSlots());
   
   const [player, setPlayer] = useState({
     nome: "Alex", idade: 18, genero: "Mulher",
@@ -70,26 +73,28 @@ function App() {
   const needSystemRef = useRef(createNeedSystem());
   const [needs, setNeeds] = useState(defaultNeeds);
 
-  // Save game now includes needs
+  // Save com slots e versão (src/utils/saveSystem.js).
+  // O save antigo de chave única continua carregando via carregarLegado.
   const salvarJogo = () => {
-    localStorage.setItem(
-      'vidasim_savegame',
-      JSON.stringify({ player, mundo, contatosNPCs, needs })
-    );
-    alert(t.saveSucesso);
+    const ok = salvarNoSlot(slotAtual, { player, mundo, contatosNPCs, needs });
+    setSlotsSave(listarSlots());
+    alert(ok ? `${t.saveSucesso} (slot ${slotAtual})` : t.loadErro);
   };
 
-  // Load game restores needs as well
-  const carregarJogo = () => {
-    const saveCru = localStorage.getItem('vidasim_savegame');
-    if (saveCru) {
-      const dadosLoad = JSON.parse(saveCru);
-      setPlayer(dadosLoad.player);
-      setMundo(dadosLoad.mundo);
-      setContatosNPCs(dadosLoad.contatosNPCs || []);
-      if (dadosLoad.needs) setNeeds(dadosLoad.needs);
-      setTelaAtual('quarto');
-      alert(t.loadSucesso);
+  const aplicarSave = (dadosLoad, slot) => {
+    setPlayer(dadosLoad.player);
+    setMundo(dadosLoad.mundo);
+    setContatosNPCs(dadosLoad.contatosNPCs || []);
+    if (dadosLoad.needs) setNeeds(dadosLoad.needs);
+    if (slot) setSlotAtual(slot);
+    setTelaAtual('quarto');
+    alert(t.loadSucesso);
+  };
+
+  const carregarJogo = (slot = slotAtual) => {
+    const dadosLoad = carregarDoSlot(slot) || carregarLegado();
+    if (dadosLoad) {
+      aplicarSave(dadosLoad, slot);
     } else {
       alert(t.loadErro);
     }
@@ -248,7 +253,15 @@ function App() {
           <h1 style={{ fontSize: '3rem', color: '#007bff' }}>{t.tituloJogo}</h1>
           <div className="acoes" style={{ flexDirection: 'column', maxWidth: '300px', margin: '40px auto', gap: '15px' }}>
             <button style={{ padding: '20px' }} onClick={() => setTelaAtual("start")}>▶ {t.menuNovaVida}</button>
-            <button style={{ backgroundColor: '#28a745' }} onClick={carregarJogo}>💾 {t.menuCarregar}</button>
+            {slotsSave.map((s) => (
+              <button
+                key={s.slot}
+                style={{ backgroundColor: s.vazio ? '#6c757d' : '#28a745' }}
+                onClick={() => { setSlotAtual(s.slot); carregarJogo(s.slot); }}
+              >
+                💾 {t.menuCarregar} — Slot {s.slot}{s.vazio ? ' (vazio)' : `: ${s.nome}, ${s.idade} anos, dia ${s.dia}`}
+              </button>
+            ))}
             <button style={{ backgroundColor: '#555' }} onClick={() => setTelaAtual("criadorCidade")}>{t.criador}</button>
           </div>
         </div>
