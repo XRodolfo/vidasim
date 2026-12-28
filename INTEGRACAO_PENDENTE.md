@@ -252,3 +252,16 @@ R: Vai ficar como exemplo no código, mas player pode usar o inventário com dad
 
 **Última Atualização:** 2026-07-08  
 **Tempo Estimado de Integração:** 30-45 minutos
+
+---
+
+## ✅ Atualização Fase 2 (28/12/2026, Rodolfo e Alfred)
+
+Verificado no código: HotelSelector, Mapa com temCasaNaCidade, Loja, LojaVeiculos
+e Imobiliária já estavam integrados ao inventário. Fechado nesta fase:
+- Agência de Empregos alcançável pelo Mapa (antes nenhuma tela levava a ela).
+- Loja de Roupas guarda a peça comprada no inventário, além de equipar.
+- comprarItem não muta mais o inventário; novo adicionarItem soma quantidades.
+- Abas de roupas íntimas/sensuais removidas (versão safe).
+Os itens do sistema sexual explícito não serão integrados nem expandidos,
+pela regra do Rodolfo de 17/12/2026; intimidade fica em fade.

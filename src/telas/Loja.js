@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { comprarItem, tiposItens } from '../utils/inventorySystem';
+import { comprarItem, adicionarItem, tiposItens } from '../utils/inventorySystem';
 
 export default function Loja({ player, setPlayer, setTelaAtual }) {
   const [msg, setMsg] = useState("Bem-vindo à Loja de Conveniência. Abasteça-se de itens essenciais.");
@@ -15,7 +15,7 @@ export default function Loja({ player, setPlayer, setTelaAtual }) {
         dinheiro: prev.dinheiro - resultado.dinheiroPago,
         inventario: {
           ...prev.inventario,
-          itens: [...prev.inventario.itens]
+          itens: adicionarItem(prev.inventario?.itens || [], resultado.item)
         }
       }));
       setMsg(`🎉 Compra efetuada: ${resultado.item.nome}!`);

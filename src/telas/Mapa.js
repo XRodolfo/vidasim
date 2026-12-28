@@ -59,6 +59,9 @@ export default function Mapa({ player, setTelaAtual, avancarTempo, setHotelCateg
           <button onClick={() => irPara('trabalho', 15, 5)} style={{ ...btnStyle, backgroundColor: '#27ae60', fontWeight: 'bold' }}>
             💼 Centro Empresarial (O Teu Trabalho, Colegas & Promoções)
           </button>
+          <button onClick={() => irPara('agenciaEmprego', 15, 5)} style={{ ...btnStyle, backgroundColor: '#16a085', fontWeight: 'bold' }}>
+            🧭 Agência de Empregos (Procurar Trabalho & Carreiras)
+          </button>
           <button onClick={() => irPara('distritoComercial', 20, 5)} style={{ ...btnStyle, backgroundColor: '#2e86de', fontWeight: 'bold' }}>
             🏛️ Centro Cívico (Hospital, Advocacia, Prefeitura & Corporativo)
           </button>

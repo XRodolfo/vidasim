@@ -111,24 +111,27 @@ export const comprarVeiculo = (inventario, tipoVeiculo, player) => {
   };
 };
 
-// Adiciona item ao inventário
+// Compra item sem mutar o inventário recebido: devolve o item comprado e
+// quem chama monta o novo inventário (evita duplicar ao recarregar/renderizar).
 export const comprarItem = (inventario, tipoItem, player) => {
   const item = tiposItens.consumiveis[tipoItem] || tiposItens.roupas[tipoItem];
   if (!item) return { erro: "Item não encontrado" };
   if (player.dinheiro < item.preco) return { erro: "Dinheiro insuficiente" };
-  
-  const itemExistente = inventario.itens.find(i => i.id === item.id);
-  if (itemExistente) {
-    itemExistente.quantidade += item.quantidade;
-  } else {
-    inventario.itens.push({ ...item });
-  }
-  
+
   return {
     sucesso: true,
-    item: item,
+    item: { ...item },
     dinheiroPago: item.preco
   };
+};
+
+// Junta um item comprado à lista, somando quantidade se já existir.
+export const adicionarItem = (itens = [], item) => {
+  const existente = itens.find(i => i.id === item.id);
+  if (!existente) return [...itens, { ...item }];
+  return itens.map(i => (i.id === item.id
+    ? { ...i, quantidade: (i.quantidade || 1) + (item.quantidade || 1) }
+    : i));
 };
 
 // Lista de imóveis do jogador

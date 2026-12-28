@@ -8,9 +8,7 @@ export default function LojaRoupas({ player, setPlayer, setTelaAtual }) {
   const abas = [
     { id: 'comuns', titulo: '👕 Roupas Comuns' },
     { id: 'academia', titulo: '🏋️ Academia' },
-    { id: 'especiais', titulo: '🎭 Especiais / Cosplays' },
-    { id: 'intimasGerais', titulo: '👙 Íntimas Gerais' },
-    { id: 'intimasSensuais', titulo: '💋 Íntimas Sensuais' }
+    { id: 'especiais', titulo: '🎭 Especiais / Cosplays' }
   ];
 
   const comprarEEquipar = (item) => {
@@ -31,13 +29,15 @@ export default function LojaRoupas({ player, setPlayer, setTelaAtual }) {
         } else if (item.tipo === "roupaBottom") {
           novoPlayer.roupaBottom = item.valor;
           novoPlayer.corRoupaBottom = item.cor;
-        } else if (item.tipo === "roupaIntima") {
-          novoPlayer.roupaIntima = item.valor;
-          novoPlayer.corRoupaIntima = item.cor;
-          // Se comprou roupa íntima, tira o resto para ver no espelho
-          novoPlayer.roupaTop = "Nenhuma";
-          novoPlayer.roupaBottom = "Nenhuma";
         }
+        // A peça comprada fica guardada no inventário (guarda-roupa),
+        // além de equipada no avatar.
+        const itens = prev.inventario?.itens || [];
+        const jaTem = itens.some(i => i.nome === item.nome && i.tipo === item.tipo);
+        novoPlayer.inventario = {
+          ...prev.inventario,
+          itens: jaTem ? itens : [...itens, { id: `roupa_${item.tipo}_${item.nome}`, nome: item.nome, tipo: item.tipo, preco: item.preco, quantidade: 1 }],
+        };
         return novoPlayer;
       });
     } else {
